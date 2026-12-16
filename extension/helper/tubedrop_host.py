@@ -194,7 +194,15 @@ def clean_error(text):
         text = text.split("] ", 1)[1]
         if ": " in text[:20]:
             text = text.split(": ", 1)[1]
-    return text.strip()
+    text = text.strip()
+    if ("Requested format is not available" in text or "Only images are available" in text) and not any(
+        shutil.which(name) for name in ("deno", "node", "bun")
+    ):
+        text = (
+            "Deno is missing, so yt-dlp can't read YouTube's formats. "
+            "Click Install helper in Tubedrop's settings, then restart Chrome."
+        )
+    return text
 
 
 def get_info(req_id, url, settings):

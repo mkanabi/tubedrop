@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light dark;
+  --text: #0f0f0f;
+  --text-2: #606060;
+  --bg: #ffffff;
+  --card: #f2f2f2;
+  --line: rgba(0, 0, 0, 0.1);
+  --accent: #ff0033;
+  --link: #065fd4;
+  --ok: #2ba640;
+  --warn: #c00;
+  font: 14px/20px "Roboto", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f1f1f1;
+    --text-2: #aaaaaa;
+    --bg: #0f0f0f;
+    --card: #212121;
+    --line: rgba(255, 255, 255, 0.1);
+    --link: #3ea6ff;
+    --warn: #ff6b6b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+a, .link { color: var(--link); text-decoration: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+a:hover, .link:hover { text-decoration: underline; }
+h1 { font-size: 20px; line-height: 28px; margin: 0; font-weight: 500; }
+h2 { font-size: 16px; line-height: 24px; margin: 0 0 8px; font-weight: 500; }
+.muted { color: var(--text-2); }
+.small { font-size: 12px; line-height: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 28px; height: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border: 0; border-radius: 18px; background: var(--card); color: var(--text); font: 500 14px/36px inherit; font-family: inherit; cursor: pointer; }
+.btn:hover { filter: brightness(0.95); }
+.btn.primary { background: var(--text); color: var(--bg); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-2); display: inline-block; flex: none; }
+.dot.ok { background: var(--ok); }
+.dot.bad { background: var(--warn); }
+.bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; margin-top: 6px; }
+.bar > div { height: 100%; background: var(--accent); transition: width 0.3s; }
+code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; }
+pre { background: var(--card); padding: 10px 12px; border-radius: 8px; overflow-x: auto; margin: 6px 0; user-select: all; white-space: pre-wrap; word-break: break-all; }

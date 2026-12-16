@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="ui.css" />
+  <link rel="stylesheet" href="options.css" />
+  <title>Tubedrop settings</title>
+</head>
+<body>
+  <div class="page">
+    <header class="brand"><img src="icons/icon128.png" alt="" /><div><h1>Tubedrop</h1><div class="muted small">Download button for YouTube</div></div></header>
+
+    <section class="card" id="setup">
+      <h2>Helper app</h2>
+      <div id="status" class="status"><span class="dot"></span><span>Checking…</span></div>
+      <div id="details" class="small muted"></div>
+
+      <div id="install" hidden>
+        <p>Chrome can't save YouTube videos by itself, so Tubedrop hands the work to a small helper on your computer that uses <a href="https://github.com/yt-dlp/yt-dlp" target="_blank">yt-dlp</a>. Installing it takes about a minute and doesn't need admin rights.</p>
+        <button class="btn primary big" id="install-btn">Install helper</button>
+        <div id="install-msg" class="install-msg small"></div>
+        <ol id="install-steps-win" class="small muted steps">
+          <li>Chrome asks whether to keep <code>Tubedrop-Setup.cmd</code>. Choose <b>Keep</b>.</li>
+          <li>If Windows asks whether to run it, choose <b>Run</b>.</li>
+          <li>A setup window installs everything. This page turns green by itself when it's done.</li>
+        </ol>
+        <div id="install-steps-unix" class="small muted steps" hidden>
+          <p>After the download, paste this into a terminal:</p>
+          <pre id="unix-cmd"></pre>
+          <button class="link" id="copy-cmd">Copy command</button>
+        </div>
+        <p class="small muted">Already comfortable with a terminal? You can also run <code>helper/install.cmd</code> (Windows) or <code>helper/install.sh</code> from the folder you loaded the extension from.</p>
+      </div>
+      <div class="buttons">
+        <button class="btn" id="recheck">Check again</button>
+        <button class="btn" id="update" hidden>Update yt-dlp</button>
+      </div>
+      <div id="update-msg" class="small muted"></div>
+    </section>
+
+    <section class="card">
+      <h2>Downloads</h2>
+      <label class="field">
+        <span>Save to folder<small class="muted">Leave empty for your Downloads folder</small></span>
+        <input type="text" id="downloadDir" placeholder="Downloads" spellcheck="false" />
+      </label>
+      <label class="check"><input type="checkbox" id="subfolder" /> Put files in a <code>Tubedrop</code> subfolder</label>
+      <label class="field">
+        <span>Quality for right-click downloads<small class="muted">The Download button always lets you pick</small></span>
+        <select id="defaultQuality">
+          <option value="best">Best available</option>
+          <option value="2160">2160p (4K)</option>
+          <option value="1440">1440p</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+          <option value="360">360p</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Audio format for right-click downloads</span>
+        <select id="audioFormat">
+          <option value="mp3">MP3</option>
+          <option value="m4a">M4A (no re-encoding)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="compatible" /> Prefer H.264 video so files play everywhere (older TVs, Windows Photos, iMovie)</label>
+      <label class="check"><input type="checkbox" id="subtitles" /> Embed English subtitles when the video has them</label>
+    </section>
+
+    <section class="card">
+      <h2>YouTube page</h2>
+      <label class="check"><input type="checkbox" id="hidePremiumButton" /> Hide YouTube's own Premium-only Download button</label>
+      <label class="check"><input type="checkbox" id="prefetch" /> Check qualities as soon as a video opens, so the menu is instant</label>
+      <label class="field">
+        <span>Use sign-in cookies from<small class="muted">Only needed for age-restricted or members-only videos</small></span>
+        <select id="cookiesFromBrowser">
+          <option value="">Don't use cookies</option>
+          <option value="firefox">Firefox</option>
+          <option value="chrome">Chrome</option>
+          <option value="edge">Edge</option>
+          <option value="brave">Brave</option>
+        </select>
+      </label>
+      <p class="small muted">Keyboard shortcut: <code>Alt+Shift+D</code> opens the download menu. Change it at <a href="#" id="shortcuts">chrome://extensions/shortcuts</a>.</p>
+    </section>
+
+    <p class="small muted footer">For personal use with videos you have the right to download. Respect creators and YouTube's Terms of Service.</p>
+  </div>
+  <script src="setup.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

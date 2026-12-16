@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Tubedrop: Download Button for YouTube",
+  "short_name": "Tubedrop",
+  "version": "1.0.0",
+  "description": "Adds a Download button to YouTube's own player bar and Shorts. Pick a quality, watch the progress, open the file.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAogOvtvU3Vmh/4iwacly/5y63R0ICYAYXyaqvMsNOIsAve672Umr75gR6gccEpTZl2DpUwfL40pQnY9QTv4OWPcvi1g4mpRSRxsAZXJ6dAnDU+qh4CNf7k2LKc5DQUfwwhu8OSUy7IL63RLgjufNWUIsxM2d3oWzJsPEOq0/+GY/HlVCRedBM0YUYzz5cvwq2naLC2PY0uFtJrN0Wn/a7FMIMLUnKDn78n6KG6OsRySOaNUkEnuKjYEfNfaYoPReJgeIzT3iprsmleWfCgKf1OH6n5FSI/oNa+45J+EeAn/3/G6gZLCKSf3CN33f6H9b/sS8J/REF46WA8EQHxGNIxwIDAQAB",
+  "minimum_chrome_version": "110",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "contextMenus",
+    "downloads",
+    "downloads.open"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_page": "options.html",
+  "commands": {
+    "open-download-menu": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Open the download menu for the video you're watching"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

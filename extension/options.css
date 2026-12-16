@@ -1,0 +1,20 @@
+.page { max-width: 640px; margin: 0 auto; padding: 32px 20px 48px; }
+header.brand { margin-bottom: 24px; }
+header.brand img { width: 48px; height: 48px; }
+.card { background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.status { display: flex; align-items: center; gap: 8px; font-weight: 500; margin-bottom: 4px; }
+.buttons { display: flex; gap: 8px; margin-top: 12px; }
+ol { padding-left: 20px; }
+li { margin-bottom: 8px; }
+.field { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.field span { display: flex; flex-direction: column; }
+.field small { font-size: 12px; }
+.field input, .field select { width: 240px; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+.card > :last-child { border-bottom: 0; }
+.footer { text-align: center; }
+.btn.big { height: 44px; padding: 0 24px; border-radius: 22px; font-size: 15px; margin: 4px 0 8px; }
+.install-msg { min-height: 18px; margin-bottom: 4px; }
+.install-msg.err { color: var(--warn); }
+.steps { margin-top: 8px; }

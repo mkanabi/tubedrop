@@ -308,6 +308,7 @@
   function position() {
     if (!menu) return;
     const node = menu.el;
+    node.style.maxHeight = '';
     const r = menu.anchor?.getBoundingClientRect();
     const w = node.offsetWidth;
     const h = node.offsetHeight;
@@ -320,12 +321,23 @@
       left = r.left - w - 12;
       top = r.top + r.height / 2 - h / 2;
     } else {
+      // Open below the button if it fits, else above, else on the roomier
+      // side with the menu scrolling. Never cover the button itself.
       left = r.left;
-      top = r.bottom + 8;
-      if (top + h > innerHeight - 12) top = r.top - h - 8;
+      const below = innerHeight - r.bottom - 20;
+      const above = r.top - 20;
+      if (h <= below) top = r.bottom + 8;
+      else if (h <= above) top = r.top - h - 8;
+      else if (below >= above) {
+        node.style.maxHeight = `${below}px`;
+        top = r.bottom + 8;
+      } else {
+        node.style.maxHeight = `${above}px`;
+        top = 12;
+      }
     }
     node.style.left = `${Math.max(12, Math.min(left, innerWidth - w - 12))}px`;
-    node.style.top = `${Math.max(12, Math.min(top, innerHeight - h - 12))}px`;
+    node.style.top = `${Math.max(12, Math.min(top, innerHeight - node.offsetHeight - 12))}px`;
   }
 
   function item({ icon, label, side, badge, last, disabled, onclick, title }) {

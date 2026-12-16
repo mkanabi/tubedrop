@@ -1,6 +1,34 @@
-# Tubedrop
+<p align="center">
+  <img src="extension/icons/icon128.png" width="88" alt="Tubedrop logo">
+</p>
 
-A Chrome extension that adds a **Download** button to YouTube's own interface, right next to Like and Share. Click it, pick a quality, and the video lands in your Downloads folder. It works on regular videos and on Shorts, follows YouTube's light and dark themes, and shows progress right inside the button.
+<h1 align="center">Tubedrop</h1>
+
+<p align="center">
+  <b>A Download button that lives inside YouTube.</b><br>
+  Pick a quality, watch the progress in the button, open the file. Works on videos and Shorts.
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/mkanabi/tubedrop?label=download&color=ff0033" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/powered%20by-yt--dlp-red" alt="Powered by yt-dlp">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/mkanabi/tubedrop" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <img src="docs/demo.webp" width="720" alt="Clicking Download under a YouTube video, choosing 1080p, and watching the progress fill the button until it says Downloaded">
+</p>
+
+Tubedrop adds a **Download** button to YouTube's own interface, right next to Like and Share. It matches YouTube's look in light and dark mode, lists every real quality with its file size, and shows progress right inside the button. Under the hood, a small local helper uses [yt-dlp](https://github.com/yt-dlp/yt-dlp), so it keeps working when YouTube changes things.
+
+## Quick start
+
+1. **[Download the latest release](../../releases/latest)** and unzip it somewhere permanent.
+2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `extension` folder.
+3. On the settings page that opens, click **Install helper**. That's it: open any YouTube video and press **Download**.
+
+Works in Chrome, Edge, Brave and other Chromium browsers on Windows, macOS and Linux.
 
 ## Features
 
@@ -30,7 +58,7 @@ YouTube protects its video streams with signatures and tokens that change often,
 1. **The extension** (`extension/`) draws the button and menu, tracks downloads, and talks to the helper through Chrome's [native messaging](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) API.
 2. **The helper** (`extension/helper/`) is a small Python program that Chrome starts on demand. It uses yt-dlp to read the available formats and download them, and ffmpeg to merge video and audio or convert to MP3. It streams progress back to the extension as JSON.
 
-## Install
+## Install in detail
 
 Tubedrop isn't on the Chrome Web Store, because the store doesn't allow YouTube downloaders. You install it from this repository instead. It takes about two minutes.
 
@@ -132,4 +160,4 @@ Tubedrop is for personal use: saving your own uploads, videos under a Creative C
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The demo uses *Big Buck Bunny* by the Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
